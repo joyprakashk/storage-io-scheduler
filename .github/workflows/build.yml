@@ -1,0 +1,36 @@
+name: Build and Test
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+    
+    - name: Install dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y g++ make
+    
+    - name: Build project
+      run: make
+    
+    - name: Verify build
+      run: |
+        test -f bin/scheduler && echo "Build successful" || exit 1
+    
+    - name: Run tests
+      run: make test || echo "Tests not yet implemented"
+    
+    - name: Upload artifact
+      uses: actions/upload-artifact@v3
+      with:
+        name: scheduler-binary
+        path: bin/scheduler

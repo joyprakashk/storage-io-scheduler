@@ -1,0 +1,48 @@
+# Docker Compose - Enterprise Deployment
+# Storage I/O Scheduler
+
+version: '3.8'
+
+services:
+  # CLI service for batch processing
+  scheduler-cli:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: runtime
+    image: storage-scheduler:latest
+    container_name: storage-scheduler-cli
+    volumes:
+      - ./benchmarks:/data/benchmarks
+      - ./workloads:/data/workloads:ro
+    environment:
+      - TZ=UTC
+    restart: unless-stopped
+    networks:
+      - scheduler-net
+
+  # Development environment
+  scheduler-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: builder
+    image: storage-scheduler:dev
+    container_name: storage-scheduler-dev
+    volumes:
+      - .:/workspace
+      - build-cache:/workspace/build
+    working_dir: /workspace
+    command: /bin/bash
+    stdin_open: true
+    tty: true
+    networks:
+      - scheduler-net
+
+volumes:
+  build-cache:
+    driver: local
+
+networks:
+  scheduler-net:
+    driver: bridge

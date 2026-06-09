@@ -1,0 +1,13 @@
+﻿build/
+.git/
+.vscode/
+.exe
+.o
+.obj
+.a
+.dll
+.png
+.idea/
+.vs/
+assets/screenshots/
+*.log
