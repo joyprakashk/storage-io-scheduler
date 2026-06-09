@@ -213,62 +213,43 @@ Execution Time           : 11.3 us
 
 ## CLI Benchmark Execution
 
-![CLI Main Run](screenshots/cli_main_run.png)
+![CLI Main Run](assets/screenshots/cli_main_run.png)
 
 ---
 
 ## Algorithm Comparison
 
-![CLI Compare All](screenshots/cli_compare_all.png)
+![CLI Compare All](assets/screenshots/cli_compare_all.png)
 
 ---
 
 ## Qt6 GUI Dashboard
 
-![GUI Dashboard](screenshots/gui.png)
+![GUI Dashboard](assets/screenshots/gui.png)
 
 ---
 
 ## Build Verification
 
-![Build Output](screenshots/get-ChildItem.png)
+![Build Output](assets/screenshots/get-ChildItem.png)
 
 ---
 
 ## Test Suite
 
-![Test Suite](screenshots/test_suite.png)
+![Test Suite](assets/screenshots/test_suite.png)
 
 ---
-
-# Engineering Concepts Demonstrated
-
-## Operating Systems
-
-* disk scheduling algorithms
-* storage seek optimization
-* I/O resource management
-
-## Systems Programming
-
-* modular C++ architecture
-* CLI utility development
-* benchmarking workflows
-* low-level performance analysis
-
-## Software Engineering
-
-* layered architecture
-* separation of concerns
-* reusable scheduling engine
-* production-grade build tooling
-
-## Infrastructure Tooling
-
-* terminal-native workflow
-* automation-oriented execution
-* metrics-driven analytics
-* visualization dashboards
+# Docker
+``` bash
+cd build
+```
+Build the Docker image and then run the CLI tool inside the Docker container. Verify the newly created image
+``` bash
+docker build -t storage-io-scheduler .
+docker run -it storage-io-scheduler
+docker images
+```
 
 ---
 
